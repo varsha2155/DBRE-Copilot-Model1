@@ -1,0 +1,6 @@
+databases:
+  - name: sample_db
+    host: 127.0.0.1
+    port: 3306
+    user: myuser111
+    password: password111

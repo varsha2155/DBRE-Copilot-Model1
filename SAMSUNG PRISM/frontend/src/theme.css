@@ -1,0 +1,72 @@
+:root{
+  --bg:#0F1220;         /* page background */
+  --panel:#161a2a;      /* cards/panels */
+  --panel-2:#1b2035;
+  --border:#232949;
+  --text:#E5E7EB;
+  --muted:#A3A6B7;
+  --primary:#8b5cf6;    /* violet-500 */
+  --primary-600:#7c3aed;
+  --accent:#a78bfa;     /* violet-300 */
+  --danger:#ef4444;
+  --success:#22c55e;
+  --warning:#f59e0b;
+  --chip:#2b3153;
+  --radius:14px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background: radial-gradient(1200px 700px at 80% -10%,rgba(139,92,246,.15),transparent 60%),
+              radial-gradient(900px 600px at -10% 110%,rgba(167,139,250,.12),transparent 60%),
+              var(--bg);
+  color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial;
+}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+.card{
+  background: linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.btn{
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:12px;
+  cursor:pointer;
+}
+.btn-primary{
+  background: linear-gradient(180deg,var(--primary),var(--primary-600));
+  border:none;color:white;
+}
+.btn-danger{
+  border-color:rgba(239,68,68,.6);
+  color:#fecaca;background:linear-gradient(180deg,#3a1b1b,#2a1212);
+}
+.input{
+  background:#0e1224;border:1px solid var(--border);color:var(--text);
+  border-radius:10px;padding:10px 12px;outline:none;
+}
+.table{
+  width:100%;border-collapse:collapse;font-size:14px;
+}
+.table th,.table td{
+  border-bottom:1px solid var(--border);
+  padding:10px;text-align:left;vertical-align:top;
+}
+.badge{
+  display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;
+  background:var(--chip);color:#cbd5e1;border:1px solid rgba(255,255,255,.05);
+}
+.badge.read{ background:rgba(34,197,94,.12); color:#86efac; border-color:rgba(34,197,94,.25) }
+.badge.write{ background:rgba(239,68,68,.12); color:#fecaca; border-color:rgba(239,68,68,.25) }
+.grid{display:grid;gap:16px}

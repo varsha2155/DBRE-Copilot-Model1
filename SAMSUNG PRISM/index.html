@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MySQL Test Table Viewer</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      margin: 20px auto;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align:center;">Data from `test` Table</h1>
+  <table id="dataTable">
+    <thead id="tableHead"></thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <script>
+    fetch("/test")
+      .then(res => res.json())
+      .then(data => {
+        const tableHead = document.getElementById("tableHead");
+        const tableBody = document.getElementById("tableBody");
+
+        if (data.length > 0) {
+          // Table headers
+          const headers = Object.keys(data[0]);
+          tableHead.innerHTML = `<tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr>`;
+
+          // Table rows
+          tableBody.innerHTML = data
+            .map(row => `<tr>${headers.map(h => `<td>${row[h]}</td>`).join("")}</tr>`)
+            .join("");
+        } else {
+          tableBody.innerHTML = `<tr><td colspan="100%">No data found</td></tr>`;
+        }
+      })
+      .catch(err => {
+        console.error("Error fetching data:", err);
+      });
+  </script>
+</body>
+</html>
